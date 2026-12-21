@@ -6,5 +6,13 @@
   "tag-separator": "-",
   "separate-pull-requests": true,
   "bump-minor-pre-major": true,
-  "packages": {}
+  "packages": {
+    "tacoamo": {
+      "component": "tacoamo",
+      "bump-minor-pre-major": false,
+      "extra-files": [
+        { "type": "json", "path": "manifest.json", "jsonpath": "$.version_number" }
+      ]
+    }
+  }
 }
