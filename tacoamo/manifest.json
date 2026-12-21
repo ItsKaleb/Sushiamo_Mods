@@ -1,0 +1,29 @@
+{
+  "name": "Tacoamo",
+  "namespace": "ItsKaleb",
+  "version_number": "1.0.0",
+  "description": "Who doesn't love Japanese-Mexican fusion?\nTaco-themed ingredients, sauces and more!",
+  "website_url": "",
+  "dependencies": [],
+  "extra": {
+    "godot": {
+      "authors": [
+        "ItsKaleb"
+      ],
+      "tags": [
+        "Content"
+      ],
+      "description_rich": "",
+      "optional_dependencies": [],
+      "load_before": [],
+      "incompatibilities": [],
+      "compatible_mod_loader_version": [
+        "7.0.0"
+      ],
+      "compatible_game_version": [
+        "1.0.1"
+      ],
+      "config_schema": {}
+    }
+  }
+}
