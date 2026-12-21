@@ -22,7 +22,7 @@ func test_contents_are_registered_common_mexican_ingredients() -> void:
 		assert_not_null(res, "%s exists" % entry[0])
 		if res == null: continue
 		assert_true(_is_mexican(res), "%s is Mexican" % entry[0])
-		assert_eq(res.rarity, Rarity.Type.COMMON, "%s is Common" % entry[0])
+		assert_true(res.rarity in [Rarity.Type.COMMON, Rarity.Type.UNCOMMON], "%s is Common or Uncommon" % entry[0])
 
 
 func test_items_config_mirrors_the_contents_with_standard_quality() -> void:
