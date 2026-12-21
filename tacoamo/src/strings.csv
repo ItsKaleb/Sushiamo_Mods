@@ -26,11 +26,11 @@ INGREDIENT_LIME_WEDGE_DESC,"{h}+2{} hype
 {destroy}Destroys{} itself after 5 uses
 {c:NOTE}Remaining uses: {USES_LEFT}{}"
 INGREDIENT_JALAPENO_NAME,Jalapeño
-INGREDIENT_JALAPENO_DESC,"{l}1 in 2{} chance to make each {u}unmodified{} adjacent ingredient {st:SPICY}Spicy{} when scored
+INGREDIENT_JALAPENO_DESC,"{l}1 in 2{} chance to make each {u}unmodified{} adjacent ingredient {st:SPICY}Spicy{} after scoring
 {destroy}Destroys{} itself after 3 uses
 {c:NOTE}Remaining uses: {USES_LEFT}{}"
 INGREDIENT_HABANERO_NAME,Habanero
-INGREDIENT_HABANERO_DESC,"Makes adjacent {st:SPICY}Spicy{} ingredients {c:SPICY}Extra Spicy{} when scored
+INGREDIENT_HABANERO_DESC,"Makes adjacent {st:SPICY}Spicy{} ingredients {c:SPICY}Extra Spicy{} after scoring
 {destroy}Destroys{} itself after 5 uses
 {c:NOTE}Remaining uses: {USES_LEFT}{}"
 SAUCE_SALSA_ROJA_NAME,Salsa Roja
@@ -53,9 +53,9 @@ TOOL_GREAT_TACO_SCROLL_NAME,Great Taco Scroll
 TOOL_GREAT_TACO_SCROLL_DESC,{*h}x2.5{} hype if the sushi includes a {mex}Mexican{}  {wrap}Wrapper{} and a {mex}Mexican{}  {base}Base{}
 MODIFIER_EXTRA_SPICY_NAME,Extra Spicy
 MODIFIER_EXTRA_SPICY_DESC,{h}+5 hype{}
-INGREDIENT_LIME_WEDGE_MSG_USED_UP,{destroy}Used up!{}
-INGREDIENT_JALAPENO_MSG_USED_UP,{destroy}Used up!{}
-INGREDIENT_HABANERO_MSG_USED_UP,{destroy}Used up!{}
+INGREDIENT_LIME_WEDGE_MSG_USED_UP,Used up!
+INGREDIENT_JALAPENO_MSG_USED_UP,Used up!
+INGREDIENT_HABANERO_MSG_USED_UP,Used up!
 TYPE_MEXICAN_NAME,Mexican
 TACO_MSG_RETRIGGER,{c:RETRIGGER}Again!{}
 DECK_TACO_PANTRY_NAME,Taco Pantry
