@@ -7,7 +7,6 @@ extends ToolRes
 # class_name lookup is unreliable for mod scripts in the exported game: preload it explicitly.
 const TacoUtils := preload("res://mods-unpacked/ItsKaleb-Tacoamo/scripts/common/taco_utils.gd")
 const ID := "TOOL_SOUR_CREAM"
-const RES_PATH := "res://mods-unpacked/ItsKaleb-Tacoamo/scripts/tools/sour_cream_res.gd"
 const ICON_PATH := "res://mods-unpacked/ItsKaleb-Tacoamo/assets/tools/sour_cream.png"
 
 # --- Tunables ---
@@ -16,7 +15,7 @@ const RETRIGGERS := 1
 
 
 static func register() -> void:
-	TacoUtils.registerTool(RES_PATH, ID, PRICE, Rarity.Type.RARE, ICON_PATH)
+	TacoUtils.registerTool(new(), ID, PRICE, Rarity.Type.RARE, ICON_PATH)
 
 
 #############

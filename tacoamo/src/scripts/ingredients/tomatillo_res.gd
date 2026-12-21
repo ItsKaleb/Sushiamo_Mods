@@ -5,7 +5,6 @@ extends IngredientRes
 # class_name lookup is unreliable for mod scripts in the exported game: preload it explicitly.
 const TacoUtils := preload("res://mods-unpacked/ItsKaleb-Tacoamo/scripts/common/taco_utils.gd")
 const ID := "INGREDIENT_TOMATILLO"
-const RES_PATH := "res://mods-unpacked/ItsKaleb-Tacoamo/scripts/ingredients/tomatillo_res.gd"
 const ICON_PATH := "res://mods-unpacked/ItsKaleb-Tacoamo/assets/ingredients/tomatillo.png"
 
 # --- Tunables ---
@@ -14,7 +13,7 @@ const FLAVOUR_PER_VEGETARIAN := 20
 
 
 static func register() -> void:
-	TacoUtils.registerIngredient(RES_PATH, ID, BASE_FLAVOUR, Rarity.Type.COMMON, ICON_PATH, [IdDB.IngredientTypeID.VEGETARIAN, IdDB.IngredientTypeID.TOPPING])
+	TacoUtils.registerIngredient(new(), ID, BASE_FLAVOUR, Rarity.Type.COMMON, ICON_PATH, [IdDB.IngredientTypeID.VEGETARIAN, IdDB.IngredientTypeID.TOPPING])
 
 
 ####################

@@ -5,7 +5,6 @@ extends IngredientRes
 # class_name lookup is unreliable for mod scripts in the exported game: preload it explicitly.
 const TacoUtils := preload("res://mods-unpacked/ItsKaleb-Tacoamo/scripts/common/taco_utils.gd")
 const ID := "INGREDIENT_PINTO_BEANS"
-const RES_PATH := "res://mods-unpacked/ItsKaleb-Tacoamo/scripts/ingredients/pinto_beans_res.gd"
 const ICON_PATH := "res://mods-unpacked/ItsKaleb-Tacoamo/assets/ingredients/pinto_beans.png"
 
 # --- Tunables ---
@@ -14,7 +13,7 @@ const TOPPING_BONUS := 25
 
 
 static func register() -> void:
-	TacoUtils.registerIngredient(RES_PATH, ID, BASE_FLAVOUR, Rarity.Type.UNCOMMON, ICON_PATH, [IdDB.IngredientTypeID.BASE, IdDB.IngredientTypeID.VEGETARIAN])
+	TacoUtils.registerIngredient(new(), ID, BASE_FLAVOUR, Rarity.Type.UNCOMMON, ICON_PATH, [IdDB.IngredientTypeID.BASE, IdDB.IngredientTypeID.VEGETARIAN])
 
 
 ####################
@@ -22,6 +21,6 @@ static func register() -> void:
 ####################
 
 func executeOnOtherIngredient(me: Ingredient, target: Ingredient, _allIngredients: Array[Ingredient]) -> Array[Event]:
-	if target.instanceId == me.instanceId or not TacoUtils.isTopping(target):
+	if not TacoUtils.isTopping(target):
 		return []
 	return EzCardEvent.addIngFlavour(TOPPING_BONUS).to(target).becauseOf(me).build()

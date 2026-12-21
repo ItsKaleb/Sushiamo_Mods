@@ -10,7 +10,6 @@ const LOG_NAME := "ItsKaleb-Tacoamo:MexicanBox"
 const ID := "BOX_MEXICAN_BOX"
 const NAME_KEY := "BOX_MEXICAN_BOX_NAME" # "Mexican Box"
 const DESC_KEY := "BOX_MEXICAN_BOX_DESC" # the ITEMS part of "Choose 1 of 3 <ITEMS>"
-const RES_PATH := "res://mods-unpacked/ItsKaleb-Tacoamo/scripts/boxes/mexican_box_res.gd"
 const ICON_PATH := "res://mods-unpacked/ItsKaleb-Tacoamo/assets/boxes/mexican_box.png"
 
 # --- Tunables (same as the vanilla Topping and Surf & Turf boxes) ---
@@ -22,7 +21,7 @@ const SORTING_ORDER := 24 # after the vanilla ingredient boxes (10 to 23), befor
 
 
 static func register() -> void:
-	var box: BoxRes = load(RES_PATH).new()
+	var box: BoxRes = new()
 	box.id = ID
 	box.name = NAME_KEY
 	box.description = DESC_KEY

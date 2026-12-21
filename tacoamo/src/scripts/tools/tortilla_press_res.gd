@@ -8,7 +8,6 @@ extends ToolRes
 # class_name lookup is unreliable for mod scripts in the exported game: preload it explicitly.
 const TacoUtils := preload("res://mods-unpacked/ItsKaleb-Tacoamo/scripts/common/taco_utils.gd")
 const ID := "TOOL_TORTILLA_PRESS"
-const RES_PATH := "res://mods-unpacked/ItsKaleb-Tacoamo/scripts/tools/tortilla_press_res.gd"
 const ICON_PATH := "res://mods-unpacked/ItsKaleb-Tacoamo/assets/tools/tortilla_press.png"
 
 # --- Tunables ---
@@ -17,7 +16,7 @@ const EXTRA_SLOTS := 1
 
 
 static func register() -> void:
-	TacoUtils.registerTool(RES_PATH, ID, PRICE, Rarity.Type.RARE, ICON_PATH)
+	TacoUtils.registerTool(new(), ID, PRICE, Rarity.Type.RARE, ICON_PATH)
 
 
 #############
@@ -26,10 +25,7 @@ static func register() -> void:
 
 ## Pure rule: true if any of the given (selected) ingredients is a Mexican Wrapper.
 static func hasMexicanWrapper(selected: Array) -> bool:
-	for ing: Ingredient in selected:
-		if TacoUtils.isWrapper(ing) and TacoUtils.isMexican(ing):
-			return true
-	return false
+	return selected.any(func(ing: Ingredient) -> bool: return TacoUtils.isWrapper(ing) and TacoUtils.isMexican(ing))
 
 
 ## The ingredients of the currently selected hand cards (empty when there is no hand, e.g. in the shop).

@@ -7,10 +7,8 @@ extends PlateTool
 
 # class_name lookup is unreliable for mod scripts in the exported game: preload it explicitly.
 const TacoUtils := preload("res://mods-unpacked/ItsKaleb-Tacoamo/scripts/common/taco_utils.gd")
-const LOG_NAME := "ItsKaleb-Tacoamo:TacoScroll"
 const ID := "TOOL_TACO_SCROLL"
-const RES_PATH := "res://mods-unpacked/ItsKaleb-Tacoamo/scripts/tools/taco_scroll_res.gd"
-const UNLOCK_PATH := "res://mods-unpacked/ItsKaleb-Tacoamo/scripts/unlocks/unlock_mexican_sushi_res.gd"
+const UnlockMexicanSushi := preload("res://mods-unpacked/ItsKaleb-Tacoamo/scripts/unlocks/unlock_mexican_sushi_res.gd")
 const ICON_PATH := "res://mods-unpacked/ItsKaleb-Tacoamo/assets/tools/taco_scroll.png"
 
 # --- Tunables (mirror the vanilla Nigiri Scroll: +10 hype, price 6, Uncommon) ---
@@ -20,38 +18,22 @@ const SORTING_ORDER := 8                            # after the vanilla scrolls 
 
 
 static func register() -> void:
-	var res: PlateTool = TacoUtils.registerTool(RES_PATH, ID, PRICE, Rarity.Type.UNCOMMON, ICON_PATH, null, false)
+	var res: PlateTool = new()
 	res.hypeBonus = HYPE_BONUS
 	res.requiredTypes = TacoUtils.buildTypes([IdDB.IngredientTypeID.WRAPPER, IdDB.IngredientTypeID.BASE], true)
 	res.sortingOrder = SORTING_ORDER
 	res.canBeDoubled = true
 	res.notInDemo = true
-
-	var req_script: GDScript = load(UNLOCK_PATH)
-	var req: UnlockRequirementRes = req_script.new()
-	req.id = req_script.ID
-	req.sortOrder = 1                      # like the vanilla tool requirements
-	req.rewardName = res.name
-	req.isSecret = true                    # like the vanilla scroll requirements
-	req.unlockableItem = res
-	req.description = req_script.DESC_KEY
-	SushiaModContent.registerUnlockRequirement(req)
-	# GetUnlockReq builds its item -> requirement map lazily and never refreshes it; if it was built before
-	# this point the scroll would silently count as unlocked.
-	GetUnlockReq._itemToRequirementMap.clear()
-	ModLoaderLog.info("Registered the %s unlock." % req.id, LOG_NAME)
+	TacoUtils.registerTool(res, ID, PRICE, Rarity.Type.UNCOMMON, ICON_PATH, false)
+	# Sort order 1 like the vanilla tool requirements; secret like the vanilla scroll requirements.
+	TacoUtils.registerUnlock(UnlockMexicanSushi.new(), UnlockMexicanSushi.ID, res, res.name, UnlockMexicanSushi.DESC_KEY, 1, true)
 
 
 ## True if `ingredients` has an ingredient that is both a Wrapper and Mexican and one that is both a Base and Mexican
 ## (the same ingredient may be both). Types are checked with `Ingredient.hasType`, so `additionalTypes` count.
 static func has_mexican_wrapper_and_base(ingredients: Array) -> bool:
-	var wrapper := false
-	var base := false
-	for ing: Ingredient in ingredients:
-		if not TacoUtils.isMexican(ing): continue
-		wrapper = wrapper or TacoUtils.isWrapper(ing)
-		base = base or TacoUtils.isBase(ing)
-	return wrapper and base
+	var mexican := ingredients.filter(TacoUtils.isMexican)
+	return mexican.any(TacoUtils.isWrapper) and mexican.any(TacoUtils.isBase)
 
 
 #############

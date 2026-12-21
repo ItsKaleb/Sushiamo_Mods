@@ -5,7 +5,6 @@ extends IngredientRes
 # class_name lookup is unreliable for mod scripts in the exported game: preload it explicitly.
 const TacoUtils := preload("res://mods-unpacked/ItsKaleb-Tacoamo/scripts/common/taco_utils.gd")
 const ID := "INGREDIENT_BLACK_CORN_TORTILLA"
-const RES_PATH := "res://mods-unpacked/ItsKaleb-Tacoamo/scripts/ingredients/black_corn_tortilla_res.gd"
 # The Flour Tortilla drawing, colourized purple and turned, so the three tortillas share one PNG.
 const ICON_PATH := "res://mods-unpacked/ItsKaleb-Tacoamo/assets/ingredients/flour_tortilla.png"
 const ICON_TINT := Color(0.16, 0.08, 0.21)         # near-black purple (the main body colour; see TacoUtils.colorize)
@@ -20,7 +19,7 @@ const MEXICAN_MULT := 2.0
 
 
 static func register() -> void:
-	TacoUtils.registerIngredient(RES_PATH, ID, BASE_FLAVOUR, Rarity.Type.UNCOMMON, ICON_PATH, [IdDB.IngredientTypeID.WRAPPER],
+	TacoUtils.registerIngredient(new(), ID, BASE_FLAVOUR, Rarity.Type.UNCOMMON, ICON_PATH, [IdDB.IngredientTypeID.WRAPPER],
 		TacoUtils.loadColorizedIcon(ICON_PATH, ICON_TINT, ICON_QUARTER_TURNS))
 
 
@@ -29,6 +28,6 @@ static func register() -> void:
 ####################
 
 func executeOnOtherIngredient(me: Ingredient, target: Ingredient, _allIngredients: Array[Ingredient]) -> Array[Event]:
-	if target.instanceId == me.instanceId or not TacoUtils.isMexican(target):
+	if not TacoUtils.isMexican(target):
 		return []
 	return EzCardEvent.multIngFlavour(MEXICAN_MULT).becauseOf(me).to(target).build()

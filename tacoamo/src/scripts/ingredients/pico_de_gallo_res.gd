@@ -5,7 +5,6 @@ extends IngredientRes
 # class_name lookup is unreliable for mod scripts in the exported game: preload it explicitly.
 const TacoUtils := preload("res://mods-unpacked/ItsKaleb-Tacoamo/scripts/common/taco_utils.gd")
 const ID := "INGREDIENT_PICO_DE_GALLO"
-const RES_PATH := "res://mods-unpacked/ItsKaleb-Tacoamo/scripts/ingredients/pico_de_gallo_res.gd"
 const ICON_PATH := "res://mods-unpacked/ItsKaleb-Tacoamo/assets/ingredients/pico_de_gallo.png"
 
 ## Font size of the name on the ingredient CARD only (scripts/common/taco_card_names.gd); the full name does not fit at the default 7.
@@ -18,7 +17,7 @@ const HYPE_PER_VEGETARIAN := 1
 
 
 static func register() -> void:
-	TacoUtils.registerIngredient(RES_PATH, ID, BASE_FLAVOUR, Rarity.Type.COMMON, ICON_PATH, [IdDB.IngredientTypeID.VEGETARIAN, IdDB.IngredientTypeID.TOPPING])
+	TacoUtils.registerIngredient(new(), ID, BASE_FLAVOUR, Rarity.Type.COMMON, ICON_PATH, [IdDB.IngredientTypeID.VEGETARIAN, IdDB.IngredientTypeID.TOPPING])
 
 
 ####################

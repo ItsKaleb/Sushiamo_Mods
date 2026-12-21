@@ -6,7 +6,6 @@ extends ReusableSauceRes
 const TacoUtils := preload("res://mods-unpacked/ItsKaleb-Tacoamo/scripts/common/taco_utils.gd")
 const LOG_NAME := "ItsKaleb-Tacoamo:Guacamole"
 const ID := "SAUCE_GUACAMOLE"
-const RES_PATH := "res://mods-unpacked/ItsKaleb-Tacoamo/scripts/sauces/guacamole_res.gd"
 const ICON_PATH := "res://mods-unpacked/ItsKaleb-Tacoamo/assets/sauces/guacamole.png"
 
 # --- Tunables ---
@@ -15,7 +14,7 @@ const MEXICAN_BONUS := 50
 const COOLDOWN := 1
 
 static func register() -> void:
-	var res: ReusableSauceRes = load(RES_PATH).new()
+	var res: ReusableSauceRes = new()
 	res.id = ID
 	res.name = ID + "_NAME"
 	res.description = ID + "_DESC"
@@ -48,10 +47,7 @@ func executeUse(me: Sauce, _ingredients: Array[Ingredient] = [], _selected: Arra
 func executeOnScoring(me: Sauce, all_ingredients: Array[Ingredient]) -> Array[Event]:
 	if not me.hasPendingScoringEffect:
 		return []
-	var count := 0
-	for ingredient in all_ingredients:
-		if not ingredient.isDisabled and TacoUtils.isMexican(ingredient):
-			count += 1
+	var count := all_ingredients.filter(func(ing: Ingredient) -> bool: return not ing.isDisabled and TacoUtils.isMexican(ing)).size()
 	if count == 0:
 		return []
 	return EzCardEvent.addGlobalFlavour(MEXICAN_BONUS * count).to(me).build()

@@ -5,7 +5,6 @@ extends KnifeTool
 # class_name lookup is unreliable for mod scripts in the exported game: preload it explicitly.
 const TacoUtils := preload("res://mods-unpacked/ItsKaleb-Tacoamo/scripts/common/taco_utils.gd")
 const ID := "TOOL_TAQUERO_KNIFE"
-const RES_PATH := "res://mods-unpacked/ItsKaleb-Tacoamo/scripts/tools/taquero_knife_res.gd"
 const ICON_PATH := "res://mods-unpacked/ItsKaleb-Tacoamo/assets/tools/taquero_knife.png"
 
 # --- Tunables ---
@@ -14,7 +13,7 @@ const FLAVOUR_PER_SHARPNESS := 10
 
 
 static func register() -> void:
-	TacoUtils.registerTool(RES_PATH, ID, PRICE, Rarity.Type.UNCOMMON, ICON_PATH)
+	TacoUtils.registerTool(new(), ID, PRICE, Rarity.Type.UNCOMMON, ICON_PATH)
 
 
 ##############

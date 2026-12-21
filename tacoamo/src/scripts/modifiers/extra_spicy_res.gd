@@ -16,8 +16,6 @@ const DESC_KEY := "MODIFIER_EXTRA_SPICY_DESC"
 const HYPE_BONUS := 5
 # Vanilla Spicy's id in IdDB.ModifierID, whose weight in Config.MODIFIER_CHANCES Extra Spicy copies.
 const SPICY_ID := "SPICY"
-# Used only if Spicy has no entry in Config.MODIFIER_CHANCES (it does in vanilla: 0.03).
-const FALLBACK_CHANCE := 0.03
 # Last vanilla collectionOrder is 10 (Salty).
 const COLLECTION_ORDER := 11
 # Darker red than vanilla Spicy's Color(1, 0.4, 0, 1).
@@ -29,20 +27,18 @@ func executeOnIngredient(ingredient: Ingredient, _hand: Array[Ingredient]) -> Ar
 
 
 static func register() -> void:
-	# Idempotent: do not register twice if called again.
-	if GetModifiers.getById(ID) == null:
-		var res: Modifier = new()
-		res.id = ID
-		res.name = NAME_KEY
-		res.description = DESC_KEY
-		res.color = COLOR
-		res.colorKey = "SPICY"
-		# No custom shader is possible without an extension: reuse the Spicy overlay.
-		res.shader = CardShaderType.Type.SPICY
-		res.collectionOrder = COLLECTION_ORDER
-		SushiaModContent.registerModifier(res)
-		ModLoaderLog.info("Registered the %s modifier" % ID, LOG_NAME)
+	var res: Modifier = new()
+	res.id = ID
+	res.name = NAME_KEY
+	res.description = DESC_KEY
+	res.color = COLOR
+	res.colorKey = "SPICY"
+	# No custom shader is possible without an extension: reuse the Spicy overlay.
+	res.shader = CardShaderType.Type.SPICY
+	res.collectionOrder = COLLECTION_ORDER
+	SushiaModContent.registerModifier(res)
+	ModLoaderLog.info("Registered the %s modifier" % ID, LOG_NAME)
 	# Same weight as Spicy in every random pool (Config.MODIFIER_CHANCES is the only weight source).
 	# (Held in an untyped variable: the analyzer rejects String keys on the typed Dictionary[Variant, float].)
 	var chances: Dictionary = Config.MODIFIER_CHANCES
-	chances[ID] = chances.get(SPICY_ID, FALLBACK_CHANCE)
+	chances[ID] = chances[SPICY_ID]

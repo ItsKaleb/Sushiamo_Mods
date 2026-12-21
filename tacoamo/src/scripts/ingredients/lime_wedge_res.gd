@@ -6,7 +6,6 @@ extends IngredientRes
 # class_name lookup is unreliable for mod scripts in the exported game: preload it explicitly.
 const TacoUtils := preload("res://mods-unpacked/ItsKaleb-Tacoamo/scripts/common/taco_utils.gd")
 const ID := "INGREDIENT_LIME_WEDGE"
-const RES_PATH := "res://mods-unpacked/ItsKaleb-Tacoamo/scripts/ingredients/lime_wedge_res.gd"
 const ICON_PATH := "res://mods-unpacked/ItsKaleb-Tacoamo/assets/ingredients/lime_wedge.png"
 
 ## Font size of the name on the ingredient CARD only (scripts/common/taco_card_names.gd); the full name does not fit at the default 7.
@@ -21,16 +20,12 @@ const MSG_USED_UP := "INGREDIENT_LIME_WEDGE_MSG_USED_UP"
 
 
 static func register() -> void:
-	TacoUtils.registerIngredient(RES_PATH, ID, BASE_FLAVOUR, Rarity.Type.UNCOMMON, ICON_PATH, [IdDB.IngredientTypeID.VEGETARIAN, IdDB.IngredientTypeID.TOPPING])
+	TacoUtils.registerIngredient(new(), ID, BASE_FLAVOUR, Rarity.Type.UNCOMMON, ICON_PATH, [IdDB.IngredientTypeID.VEGETARIAN, IdDB.IngredientTypeID.TOPPING])
 
 
 ####################
 # Ingredient Logic #
 ####################
-
-func initializeState(me: Ingredient) -> void:
-	me.state[STATE_USES] = 0
-
 
 func getDescription(me: Ingredient) -> String:
 	var used: int = int(me.getState(STATE_USES, 0))
