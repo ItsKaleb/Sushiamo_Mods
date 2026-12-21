@@ -1,0 +1,16 @@
+{
+	"folders": [
+		{
+			"path": ".."
+		}
+	],
+	"settings": {
+		"files.exclude": {
+			"**/*.gd.uid": true,
+			"**/*.png.import": true,
+			"**/strings.csv.import": true,
+			"**/strings.*.translation": true
+		}
+	},
+	"extensions": {}
+}
