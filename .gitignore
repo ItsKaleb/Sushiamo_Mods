@@ -1,4 +1,6 @@
 
+temp/
+
 # Ignore generated content files
 *.png.import
 *.gd.uid
@@ -6,3 +8,9 @@
 # Ignore files generated from strings.csv, but not strings.csv itself
 strings.*
 !strings.csv
+
+# Build and test output
+out/
+
+# Local machine config (see .env.example)
+.env
