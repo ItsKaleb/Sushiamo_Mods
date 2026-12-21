@@ -1,0 +1,2 @@
+# Folders under src/ (forward slashes) that are never packed into the release zip. One per line.
+assets/misc
