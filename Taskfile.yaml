@@ -1,0 +1,24 @@
+version: '3'
+
+# Run `task --list` for every task. Each mod has its own Taskfile; add a mod with one more entry
+# under `includes` (and in `build:all` / `test:all`). The logic lives in scripts/.
+
+includes:
+  tacoamo:                       # namespace: task tacoamo:build
+    taskfile: ./tacoamo/Taskfile.yaml
+    dir: ./tacoamo               # the mod's tasks run inside tacoamo/
+
+tasks:
+  default:
+    cmds: [task --list]
+    silent: true
+
+  build:all:
+    desc: Build every mod
+    cmds:
+      - task: tacoamo:build
+
+  test:all:
+    desc: Run every mod's tests
+    cmds:
+      - task: tacoamo:test

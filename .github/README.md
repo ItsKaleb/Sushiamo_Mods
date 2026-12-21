@@ -12,7 +12,7 @@ ItsKaleb.SushiamoMods/
 │   ├── LICENSE.md            # Generic license that can apply to any mod in this repo.
 │   ├── CONTRIBUTE.md         # Concise instructions for contributing to this repo, including dependencies (like an installed copy of the game, `Task` tooling use), generic instructions about adding tests, etc.
 │   └── CODEOWNERS
-├── build/                    # Contains generic bash scripts that can be used to build any mod, based on the mod name, as long as it follows the structure below.
+├── scripts/                  # Contains reusable scripts for building, running and testing the mods.
 ├── mod_name/                 # Document the generic structure of a mod once, will be replicated multiple times in practice.
 │   ├── src/
 │   │   ├── mod_main.gd       # Entrypoint for the mod.
