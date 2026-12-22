@@ -1,0 +1,47 @@
+version: '3'
+
+# Tasks run inside this folder (the root Taskfile includes this file with `dir: ./tacoamo`).
+# All logic lives in ../scripts; extra script options can be passed after `--`, e.g.
+#   task test:unit -- -Filter some_test_name -Full
+
+vars:
+  # powershell.exe (5.1) on Windows, pwsh elsewhere (Linux runners have no powershell.exe)
+  PS: '{{if eq OS "windows"}}powershell{{else}}pwsh{{end}} -NoProfile -ExecutionPolicy Bypass -File'
+
+tasks:
+  clean:
+    desc: Delete build and test output (out/)
+    cmds: [rm -rf out]
+
+  test:unit:
+    desc: Run the unit tests (GUT, headless)
+    cmds:
+      - '{{.PS}} ../scripts/test.ps1 -ModDir . -Suite unit {{.CLI_ARGS}}'
+
+  test:integration:
+    desc: Run the integration tests (GUT, headless)
+    cmds:
+      - '{{.PS}} ../scripts/test.ps1 -ModDir . -Suite integration {{.CLI_ARGS}}'
+
+  test:
+    desc: Run all tests (unit, then integration)
+    cmds:
+      - task: test:unit
+      - task: test:integration
+
+  build:
+    desc: 'Build the release zip into out/ (VERSION=x.y.z overrides the manifest version)'
+    cmds:
+      - '{{.PS}} ../scripts/package.ps1 -ModDir . {{if .VERSION}}-Version {{.VERSION}}{{end}}'
+
+  run:
+    desc: Build, then start the game with only this local build loaded
+    cmds:
+      - task: build
+      - '{{.PS}} ../scripts/run-game.ps1 -ModDir . {{.CLI_ARGS}}'
+
+  release:
+    desc: Test, then build
+    cmds:
+      - task: test
+      - task: build

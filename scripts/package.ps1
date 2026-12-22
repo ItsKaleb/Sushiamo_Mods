@@ -76,7 +76,9 @@ try {
     $manifestText = [IO.File]::ReadAllText($m.Path, $utf8)
     $stamped = [regex]::Replace($manifestText, '("version_number"\s*:\s*")[^"]*(")', "`${1}$Version`${2}")
 
-    function Add-Staged([string]$relPath, [string]$from, [string]$text) {
+    # $text is deliberately untyped: a [string] parameter turns $null into '' and every plain file copy would be
+    # written as an empty file instead of being copied.
+    function Add-Staged([string]$relPath, [string]$from, $text) {
         $to = Join-Path $stage $relPath
         New-Item -ItemType Directory -Force -Path (Split-Path -Parent $to) | Out-Null
         if ($null -ne $text) { [IO.File]::WriteAllText($to, $text, $utf8) } else { Copy-Item -LiteralPath $from -Destination $to }
@@ -133,6 +135,11 @@ try {
         if ($bad.Count -gt 0) { throw "Verification: unexpected entry name '$($bad[0])'" }
         foreach ($req in @($rootFiles.Keys) + @("$modRoot/manifest.json", "$modRoot/mod_main.gd")) {
             if ($zn -notcontains $req) { throw "Verification: $req missing from the zip" }
+        }
+        # Every entry must have the size of the file it was staged from (catches silently empty files).
+        foreach ($e in $zip.Entries) {
+            $expected = (Get-Item -LiteralPath $byName[$e.FullName]).Length
+            if ($e.Length -ne $expected) { throw "Verification: $($e.FullName) is $($e.Length) bytes in the zip, expected $expected" }
         }
         $bannedExt = @($zn | Where-Object { $_ -match '\.(import|uid|translation)$' -or $_ -match '(^|/)\.godot/' })
         if ($bannedExt.Count -gt 0) { throw "Verification: generated file in the zip: '$($bannedExt[0])'" }

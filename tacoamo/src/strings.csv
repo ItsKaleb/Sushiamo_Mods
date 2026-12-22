@@ -1,0 +1,66 @@
+keys,en
+INGREDIENT_BLACK_BEANS_NAME,Black Beans
+INGREDIENT_BLACK_BEANS_DESC,{h}+1{} hype per {base}Base{} in the sushi (this included)
+INGREDIENT_PINTO_BEANS_NAME,Pinto Beans
+INGREDIENT_PINTO_BEANS_DESC,{f}+25{} flavour to each {top}Topping{}
+INGREDIENT_REFRIED_BEANS_NAME,Refried Beans
+INGREDIENT_REFRIED_BEANS_DESC,{l}1 in 2{} chance to {c:RETRIGGER}retrigger{} each {top}Topping{}
+INGREDIENT_FLOUR_TORTILLA_NAME,Flour Tortilla
+INGREDIENT_FLOUR_TORTILLA_DESC,{f}+10{} flavour per {mex}Mexican{} ingredient in the sushi
+INGREDIENT_CORN_TORTILLA_NAME,Corn Tortilla
+INGREDIENT_CORN_TORTILLA_DESC,{f}+25{} flavour to other {mex}Mexican{} ingredients
+INGREDIENT_BLACK_CORN_TORTILLA_NAME,Black Corn Tortilla
+INGREDIENT_BLACK_CORN_TORTILLA_DESC,{*f}x2{} flavour to other {mex}Mexican{} ingredients
+INGREDIENT_PICO_DE_GALLO_NAME,Pico de Gallo
+INGREDIENT_PICO_DE_GALLO_DESC,{f}+10{} flavour and {h}+1{} hype per {veg}Vegetarian{} ingredient in the sushi
+INGREDIENT_MINCE_NAME,Mince
+INGREDIENT_MINCE_DESC,{f}+25{} flavour to each {veg}Vegetarian{} ingredient
+INGREDIENT_TOMATILLO_NAME,Tomatillo
+INGREDIENT_TOMATILLO_DESC,{f}+20{} flavour per other {veg}Vegetarian{} ingredient in the sushi
+INGREDIENT_BRISKET_NAME,Brisket
+INGREDIENT_BRISKET_DESC,{*f}x2.5{} flavour to every other {meat}Meat{}
+INGREDIENT_OAXACA_NAME,Oaxaca
+INGREDIENT_OAXACA_DESC,{f}+50{} flavour to each {meat}Meat{}
+INGREDIENT_LIME_WEDGE_NAME,Lime Wedge
+INGREDIENT_LIME_WEDGE_DESC,"{h}+2{} hype
+{destroy}Destroys{} itself after 5 uses
+{c:NOTE}Remaining uses: {USES_LEFT}{}"
+INGREDIENT_JALAPENO_NAME,Jalapeño
+INGREDIENT_JALAPENO_DESC,"{l}1 in 2{} chance to make each {u}unmodified{} adjacent ingredient {st:SPICY}Spicy{} after scoring
+{destroy}Destroys{} itself after 3 uses
+{c:NOTE}Remaining uses: {USES_LEFT}{}"
+INGREDIENT_HABANERO_NAME,Habanero
+INGREDIENT_HABANERO_DESC,"Makes adjacent {st:SPICY}Spicy{} ingredients {c:SPICY}Extra Spicy{} after scoring
+{destroy}Destroys{} itself after 5 uses
+{c:NOTE}Remaining uses: {USES_LEFT}{}"
+SAUCE_SALSA_ROJA_NAME,Salsa Roja
+SAUCE_SALSA_ROJA_DESC,Apply {c:SPICY}Extra Spicy{} to 1 {u}selected ingredient{}
+SAUCE_SALSA_VERDE_NAME,Salsa Verde
+SAUCE_SALSA_VERDE_DESC,{f}+60{} flavour to 1 {u}selected ingredient{}
+SAUCE_GUACAMOLE_NAME,Guacamole
+SAUCE_GUACAMOLE_DESC,{f}+50{} flavour per {mex}Mexican{} ingredient in the next sushi you make
+TOOL_TORTILLA_PRESS_NAME,Tortilla Press
+TOOL_TORTILLA_PRESS_DESC,{b}+1{} max ingredient while the sushi includes a {mex}Mexican{}  {wrap}Wrapper{}
+TOOL_SOMBRERO_NAME,Sombrero
+TOOL_SOMBRERO_DESC,{h}+3{} hype per {mex}Mexican{} ingredient in the sushi
+TOOL_SOUR_CREAM_NAME,Sour Cream
+TOOL_SOUR_CREAM_DESC,{c:RETRIGGER}Retrigger{} each {st:SPICY}Spicy{} or {c:SPICY}Extra Spicy{} ingredient once
+TOOL_TAQUERO_KNIFE_NAME,Taquero Knife
+TOOL_TAQUERO_KNIFE_DESC,Permanent {f}+10 bonus flavour{} per {b}Sharpness{} to each {mex}Mexican{} ingredient in the sushi
+TOOL_TACO_SCROLL_NAME,Taco Scroll
+TOOL_TACO_SCROLL_DESC,{h}+10{} hype if the sushi includes a {mex}Mexican{}  {wrap}Wrapper{} and a {mex}Mexican{}  {base}Base{}
+TOOL_GREAT_TACO_SCROLL_NAME,Great Taco Scroll
+TOOL_GREAT_TACO_SCROLL_DESC,{*h}x2.5{} hype if the sushi includes a {mex}Mexican{}  {wrap}Wrapper{} and a {mex}Mexican{}  {base}Base{}
+MODIFIER_EXTRA_SPICY_NAME,Extra Spicy
+MODIFIER_EXTRA_SPICY_DESC,{h}+5 hype{}
+INGREDIENT_LIME_WEDGE_MSG_USED_UP,Used up!
+INGREDIENT_JALAPENO_MSG_USED_UP,Used up!
+INGREDIENT_HABANERO_MSG_USED_UP,Used up!
+TYPE_MEXICAN_NAME,Mexican
+TACO_MSG_RETRIGGER,{c:RETRIGGER}Again!{}
+DECK_TACO_PANTRY_NAME,Taco Pantry
+DECK_TACO_PANTRY_DESC,Starts with only {mex}Mexican{} ingredients
+UNLOCK_TACO_PANTRY_DESC,Complete a service using only {mex}Mexican{} ingredients
+UNLOCK_TACO_SCROLL_DESC,Make a sushi using only {mex}Mexican{} ingredients
+BOX_MEXICAN_BOX_NAME,Mexican Box
+BOX_MEXICAN_BOX_DESC,{mex}Mexican{} ingredients
