@@ -19,11 +19,13 @@ const UnlockMexicanService := preload("res://mods-unpacked/ItsKaleb-Tacoamo/scri
 const POSITION := 6                              # vanilla: 0 Apprentice, 1 Daily, 2 Veg, 3 Meat, 4 Fish, 5 Quantum
 const TINT := Color(0.84, 0.47, 0.24, 1.0)
 const CONTENTS: Array = [                        # [ingredient id, count]
-	["INGREDIENT_BLACK_BEANS", 9],               # Base (Common)
-	["INGREDIENT_FLOUR_TORTILLA", 9],            # Wrapper (Common)
-	["INGREDIENT_PICO_DE_GALLO", 6],             # Vegetarian Topping (Common)
-	["INGREDIENT_TOMATILLO", 6],                 # Vegetarian Topping (Common)
-	["INGREDIENT_MINCE", 6],                     # Meat Topping (Common)
+	["INGREDIENT_BLACK_BEANS", 6],               # Base (Common)
+	["INGREDIENT_PINTO_BEANS", 3],
+	["INGREDIENT_FLOUR_TORTILLA", 6],            # Wrapper (Common)
+	["INGREDIENT_CORN_TORTILLA", 3],
+	["INGREDIENT_PICO_DE_GALLO", 4],             # Vegetarian Topping (Common)
+	["INGREDIENT_TOMATILLO", 7],                 # Vegetarian Topping (Common)
+	["INGREDIENT_MINCE", 7],                     # Meat Topping (Common)
 ]
 
 

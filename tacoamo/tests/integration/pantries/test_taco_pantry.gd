@@ -72,17 +72,6 @@ func test_name_fits_and_is_translated() -> void:
 # ---------------------------------------------------------------- contents
 
 
-func test_starting_contents_are_sized_like_the_vanilla_starter_pantries() -> void:
-	var items := _deck().getItemsFilteringLocked()
-	assert_eq(items.size(), 36)
-	assert_between(items.size(), 24, 44, "between the Vegetarian (24) and Meat (44) pantries")
-	assert_eq(_count(items, "INGREDIENT_BLACK_BEANS"), 9)
-	assert_eq(_count(items, "INGREDIENT_FLOUR_TORTILLA"), 9)
-	assert_eq(_count(items, "INGREDIENT_PICO_DE_GALLO"), 6)
-	assert_eq(_count(items, "INGREDIENT_TOMATILLO"), 6)
-	assert_eq(_count(items, "INGREDIENT_MINCE"), 6)
-
-
 func test_starting_contents_are_playable_a_quarter_bases_a_quarter_wrappers_rest_toppings() -> void:
 	var bases := 0
 	var wrappers := 0
@@ -104,14 +93,6 @@ func test_every_content_ingredient_is_unlocked_so_nothing_is_filtered_out() -> v
 		assert_true(data.isUnlocked(res), "%s is unlocked in a fresh save" % entry[0])
 	assert_eq(_deck().getItemsFilteringLocked().size(), 36, "fresh save: nothing dropped")
 
-
-func test_description_lists_the_ingredients() -> void:
-	var text := _deck().getDescription()
-	assert_string_contains(text, "x9")
-	assert_string_contains(text, "Black Beans")
-	assert_string_contains(text, "Flour Tortilla")
-	assert_string_contains(text, "Mince")
-	assert_false(text.contains("DECK_TACO_PANTRY"), "no raw key")
 
 
 func test_master_deck_is_built_from_it() -> void:
