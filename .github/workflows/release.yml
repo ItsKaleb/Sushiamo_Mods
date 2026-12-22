@@ -1,0 +1,44 @@
+name: Release
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+  issues: write
+  pull-requests: write
+
+jobs:
+  release-please:
+    runs-on: ubuntu-latest
+    outputs:
+      paths_released: ${{ steps.rp.outputs.paths_released }}
+      releases_created: ${{ steps.rp.outputs.releases_created }}
+    steps:
+      - id: rp
+        uses: googleapis/release-please-action@v4
+        with:
+          config-file: .github/release-please-config.json
+          manifest-file: .github/release-please-manifest.json
+
+  # Tags/releases created with GITHUB_TOKEN don't trigger other workflows, so packaging has to live here.
+  package:
+    needs: release-please
+    if: ${{ needs.release-please.outputs.releases_created == 'true' }}
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        path: ${{ fromJSON(needs.release-please.outputs.paths_released) }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build zip
+        shell: pwsh
+        run: ./scripts/package.ps1 -ModDir "${{ matrix.path }}"
+      - name: Upload zip to the GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          comp=$(jq -r --arg p "${{ matrix.path }}" '.packages[$p].component' .github/release-please-config.json)
+          ver=$(jq -r .version_number "${{ matrix.path }}/manifest.json")
+          gh release upload "${comp}-v${ver}" "${{ matrix.path }}"/out/*.zip

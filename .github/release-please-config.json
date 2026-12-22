@@ -1,0 +1,18 @@
+{
+  "$schema": "https://raw.githubusercontent.com/googleapis/release-please/main/schemas/config.json",
+  "release-type": "simple",
+  "include-component-in-tag": true,
+  "include-v-in-tag": true,
+  "tag-separator": "-",
+  "separate-pull-requests": true,
+  "bump-minor-pre-major": true,
+  "packages": {
+    "tacoamo": {
+      "component": "tacoamo",
+      "bump-minor-pre-major": false,
+      "extra-files": [
+        { "type": "json", "path": "manifest.json", "jsonpath": "$.version_number" }
+      ]
+    }
+  }
+}
